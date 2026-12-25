@@ -1,34 +1,595 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplikasi Web</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kamera Live Swafoto — PPPK Paruh Waktu</title>
+  <meta name="description" content="Halaman Kamera Live resmi untuk pengambilan swafoto verifikasi PPPK Paruh Waktu." />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #f5f7fa;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
     }
-    iframe {
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      background: #13293D;
+      color: #ffffff;
+      padding: 16px 20px;
+    }
+    .header-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+    .header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .header p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      max-height: 62vh;
+      aspect-ratio: 3 / 4;
+      background: #020617;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    video, canvas {
       width: 100%;
       height: 100%;
-      border: 0;
+      object-fit: cover;
       display: block;
+    }
+    canvas {
+      object-fit: contain;
+      background: #020617;
+    }
+    .guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .guide-oval {
+      width: 62%;
+      max-width: 220px;
+      aspect-ratio: 3 / 3.6;
+      border: 2.5px dashed rgba(110, 231, 183, 0.92);
+      border-radius: 9999px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.34);
+    }
+    .notice-box {
+      padding: 20px;
+      text-align: center;
+      color: #e2e8f0;
+      font-size: 13px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .notice-box.success {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+    }
+    .notice-box.info {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+    }
+    .status-banner {
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .status-banner.err {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+    .status-banner.ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+    }
+    button, .btn-label {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary { background: #047857; color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: #065f46; }
+    .btn-dark { background: #13293D; color: #ffffff; }
+    .btn-dark:hover:not(:disabled) { background: #1b3a56; }
+    .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-light:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-amber { background: #fcd34d; color: #0f172a; }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .hidden { display: none !important; }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: #475569;
+    }
+    .meta-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 600;
+    }
+    .preview-thumb {
+      width: 140px;
+      height: 186px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #10b981;
+    }
+    .check-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #10b981;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbzcNVcExakv_MFQdLfuRY51cnsjQbad2eF3vuFXOR7CIWO8Q4MvryWJ9YvPPkkNBS-7/exec"
-    allow="clipboard-read; clipboard-write; camera; microphone"
-    loading="eager"
-  ></iframe>
+  <div class="card">
+    <div class="header">
+      <div class="header-kicker">Kamera Live &bull; PPPK Paruh Waktu</div>
+      <h1 id="cam-title">Swafoto Verifikasi (Kamera Live)</h1>
+      <p id="cam-subtitle">Posisikan wajah menghadap kamera dengan pencahayaan terang dan jelas (terpisah dari Pas Foto 3:4).</p>
+    </div>
+
+    <div class="body">
+      <!-- Pesan bila dibuka langsung tanpa tiket dari portal -->
+      <div id="state-no-ticket" class="notice-box info hidden">
+        <div style="font-weight:700;font-size:15px;color:#0f172a;">Halaman Kamera Live Siap Digunakan</div>
+        <p>Untuk mengambil dan mengirim swafoto secara otomatis, silakan buka halaman ini melalui tombol <strong>Ambil dari Kamera Live</strong> di portal <strong>PPPK Paruh Waktu</strong> (Update Data Mandiri atau Proses Perpanjangan).</p>
+        <p style="font-size:12px;color:#64748b;">Anda juga tetap dapat menguji pratinjau kamera perangkat di bawah ini.</p>
+        <button type="button" id="btn-test-cam" class="btn-light">Uji Pratinjau Kamera</button>
+      </div>
+
+      <!-- Info singkat mode aktif -->
+      <div id="session-meta" class="meta-row hidden">
+        <span id="meta-mode" class="meta-chip">Swafoto Verifikasi</span>
+        <span id="meta-nama" class="meta-chip hidden"></span>
+      </div>
+
+      <!-- Area kamera -->
+      <div id="stage-wrap" class="stage hidden">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" class="hidden"></canvas>
+        <div id="guide" class="guide">
+          <div class="guide-oval"></div>
+        </div>
+        <div id="cam-fallback" class="notice-box hidden">
+          <div id="cam-fallback-text">Izin kamera belum aktif atau perangkat tidak memiliki webcam.</div>
+          <label for="fallback-file" class="btn-label btn-amber">Gunakan Kamera Perangkat / Pilih Foto</label>
+          <input id="fallback-file" type="file" accept="image/jpeg,image/png,image/webp" capture="user" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Tampilan sukses setelah terkirim -->
+      <div id="state-success" class="notice-box success hidden">
+        <div class="check-circle">&#10003;</div>
+        <div style="font-weight:700;font-size:16px;">Swafoto Berhasil Dikirim!</div>
+        <img id="success-thumb" class="preview-thumb hidden" src="" alt="Swafoto Terkirim" />
+        <p id="success-desc">Swafoto kamera live Anda sudah tersimpan ke profil dan terpisah dari Pas Foto Resmi 3:4. Silakan tutup tab ini dan kembali ke halaman <strong>PPPK Paruh Waktu</strong> (pratinjau akan diperbarui otomatis).</p>
+        <button type="button" id="btn-close-tab" class="btn-dark">Tutup Tab Ini</button>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <div id="actions-bar" class="actions hidden">
+        <button id="btn-switch" type="button" class="btn-light">Ganti Kamera</button>
+        <div class="actions-right">
+          <button id="btn-retake" type="button" class="btn-light hidden">Ulangi</button>
+          <button id="btn-capture" type="button" class="btn-primary">Ambil Foto</button>
+          <button id="btn-send" type="button" class="btn-dark hidden">Kirim Swafoto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Layanan Digital PPPK Paruh Waktu &bull; Koneksi Aman HTTPS<br />
+    Foto dikirim langsung ke Google Drive resmi menggunakan tiket sesi sekali pakai (berlaku 10 menit).
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var ticket = String(params.get('ticket') || '').trim();
+      var mode = String(params.get('mode') || 'self_update_swafoto').trim();
+      var apiUrl = String(params.get('api') || '').trim();
+      var nama = String(params.get('nama') || '').trim();
+
+      var isValidApiUrl = /^https:\/\/script\.google\.com\/macros\//i.test(apiUrl);
+      var hasSession = Boolean(ticket && isValidApiUrl);
+
+      var stateNoTicket = document.getElementById('state-no-ticket');
+      var sessionMeta = document.getElementById('session-meta');
+      var metaMode = document.getElementById('meta-mode');
+      var metaNama = document.getElementById('meta-nama');
+      var stageWrap = document.getElementById('stage-wrap');
+      var actionsBar = document.getElementById('actions-bar');
+      var stateSuccess = document.getElementById('state-success');
+      var successThumb = document.getElementById('success-thumb');
+      var statusBanner = document.getElementById('status-banner');
+      var camTitle = document.getElementById('cam-title');
+      var camSubtitle = document.getElementById('cam-subtitle');
+
+      var video = document.getElementById('video');
+      var canvas = document.getElementById('canvas');
+      var guide = document.getElementById('guide');
+      var camFallback = document.getElementById('cam-fallback');
+      var camFallbackText = document.getElementById('cam-fallback-text');
+      var fallbackFile = document.getElementById('fallback-file');
+
+      var btnTestCam = document.getElementById('btn-test-cam');
+      var btnSwitch = document.getElementById('btn-switch');
+      var btnCapture = document.getElementById('btn-capture');
+      var btnRetake = document.getElementById('btn-retake');
+      var btnSend = document.getElementById('btn-send');
+      var btnCloseTab = document.getElementById('btn-close-tab');
+
+      var facingMode = 'user';
+      var activeStream = null;
+      var capturedDataUrl = '';
+      var capturedBase64 = '';
+      var capturedMime = 'image/jpeg';
+      var isUploading = false;
+
+      if (mode === 'perpanjangan_swafoto') {
+        camTitle.textContent = 'Swafoto Verifikasi Perpanjangan';
+        camSubtitle.textContent = 'Posisikan wajah menghadap kamera dengan jelas untuk verifikasi pengajuan perpanjangan kontrak.';
+        metaMode.textContent = 'Mode: Proses Perpanjangan';
+      } else {
+        camTitle.textContent = 'Swafoto Identitas Pribadi (Live)';
+        camSubtitle.textContent = 'Posisikan wajah menghadap kamera dengan terang & jelas. Tersimpan terpisah dari Pas Foto 3:4 Latar Merah.';
+        metaMode.textContent = 'Mode: Update Data Mandiri';
+      }
+
+      if (nama) {
+        metaNama.textContent = nama;
+        metaNama.classList.remove('hidden');
+      }
+
+      function setStatus(text, kind) {
+        if (!text) {
+          statusBanner.classList.add('hidden');
+          statusBanner.textContent = '';
+          return;
+        }
+        statusBanner.textContent = text;
+        statusBanner.className = 'status-banner' + (kind === 'err' ? ' err' : (kind === 'ok' ? ' ok' : ''));
+      }
+
+      function stopStream() {
+        if (activeStream && activeStream.getTracks) {
+          var tracks = activeStream.getTracks();
+          for (var i = 0; i < tracks.length; i++) {
+            try { tracks[i].stop(); } catch (e) {}
+          }
+        }
+        activeStream = null;
+        try { video.srcObject = null; } catch (e2) {}
+      }
+
+      function showCameraUI() {
+        stateNoTicket.classList.add('hidden');
+        stageWrap.classList.remove('hidden');
+        actionsBar.classList.remove('hidden');
+        if (hasSession) sessionMeta.classList.remove('hidden');
+      }
+
+      function startCamera() {
+        stopStream();
+        capturedDataUrl = '';
+        capturedBase64 = '';
+        canvas.classList.add('hidden');
+        camFallback.classList.add('hidden');
+        video.classList.remove('hidden');
+        video.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
+        guide.classList.remove('hidden');
+        btnCapture.classList.remove('hidden');
+        btnSwitch.classList.remove('hidden');
+        btnRetake.classList.add('hidden');
+        btnSend.classList.add('hidden');
+        setStatus('Meminta akses kamera...', '');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          video.classList.add('hidden');
+          guide.classList.add('hidden');
+          btnCapture.classList.add('hidden');
+          btnSwitch.classList.add('hidden');
+          camFallbackText.textContent = 'Browser ini tidak mendukung kamera live langsung. Silakan gunakan tombol di bawah untuk mengambil foto.';
+          camFallback.classList.remove('hidden');
+          setStatus('Gunakan tombol kamera perangkat sebagai alternatif.', 'err');
+          return;
+        }
+
+        navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: facingMode },
+            width: { ideal: 960 },
+            height: { ideal: 1280 }
+          },
+          audio: false
+        }).then(function (stream) {
+          activeStream = stream;
+          video.srcObject = stream;
+          if (video.play) video.play().catch(function () {});
+          setStatus('Kamera siap. Pastikan wajah berada di dalam bingkai oval lalu tekan Ambil Foto.', 'ok');
+        }).catch(function (err) {
+          video.classList.add('hidden');
+          guide.classList.add('hidden');
+          btnCapture.classList.add('hidden');
+          btnSwitch.classList.add('hidden');
+          var msg = (err && err.name === 'NotAllowedError')
+            ? 'Izin kamera ditolak oleh browser. Klik ikon gembok di bilah alamat untuk mengizinkan Kamera lalu muat ulang halaman, atau gunakan tombol di bawah.'
+            : 'Kamera live tidak dapat dibuka' + ((err && err.message) ? ' (' + err.message + ')' : '') + '. Silakan gunakan tombol di bawah.';
+          camFallbackText.textContent = msg;
+          camFallback.classList.remove('hidden');
+          setStatus('Izin kamera belum aktif.', 'err');
+        });
+      }
+
+      function capturePhoto() {
+        if (!video.videoWidth || !video.videoHeight) {
+          setStatus('Tunggu sebentar hingga gambar kamera muncul lalu coba lagi.', 'err');
+          return;
+        }
+        var vw = video.videoWidth;
+        var vh = video.videoHeight;
+        var maxW = 960;
+        var outW = vw > maxW ? maxW : vw;
+        var outH = Math.round((outW / vw) * vh);
+        canvas.width = outW;
+        canvas.height = outH;
+        var ctx = canvas.getContext('2d');
+        if (facingMode === 'user') {
+          ctx.save();
+          ctx.translate(outW, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(video, 0, 0, vw, vh, 0, 0, outW, outH);
+          ctx.restore();
+        } else {
+          ctx.drawImage(video, 0, 0, vw, vh, 0, 0, outW, outH);
+        }
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        var idx = dataUrl.indexOf('base64,');
+        capturedDataUrl = dataUrl;
+        capturedBase64 = idx !== -1 ? dataUrl.slice(idx + 7) : dataUrl;
+        capturedMime = 'image/jpeg';
+
+        stopStream();
+        video.classList.add('hidden');
+        guide.classList.add('hidden');
+        canvas.classList.remove('hidden');
+        btnCapture.classList.add('hidden');
+        btnSwitch.classList.add('hidden');
+        btnRetake.classList.remove('hidden');
+        if (hasSession) {
+          btnSend.classList.remove('hidden');
+          btnSend.disabled = false;
+          setStatus('Periksa hasil foto. Jika sudah jelas, tekan Kirim Swafoto.', 'ok');
+        } else {
+          setStatus('Mode uji pratinjau berhasil. Untuk menyimpan foto ke profil, buka halaman ini dari portal PPPK Paruh Waktu.', '');
+        }
+      }
+
+      function handleFallbackFile(ev) {
+        var file = ev && ev.target && ev.target.files && ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 960;
+            var outW = img.width > maxW ? maxW : img.width;
+            var outH = Math.round((outW / img.width) * img.height);
+            canvas.width = outW;
+            canvas.height = outH;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, outW, outH);
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            var idx = dataUrl.indexOf('base64,');
+            capturedDataUrl = dataUrl;
+            capturedBase64 = idx !== -1 ? dataUrl.slice(idx + 7) : dataUrl;
+            capturedMime = 'image/jpeg';
+            fallbackFile.value = '';
+            camFallback.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            btnRetake.classList.remove('hidden');
+            if (hasSession) {
+              btnSend.classList.remove('hidden');
+              btnSend.disabled = false;
+              setStatus('Foto siap. Tekan Kirim Swafoto untuk menyimpan ke profil Anda.', 'ok');
+            } else {
+              setStatus('Mode uji pratinjau berhasil.', '');
+            }
+          };
+          img.onerror = function () {
+            setStatus('Gagal membaca file gambar. Pilih file JPG/PNG yang valid.', 'err');
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function sendPhoto() {
+        if (!hasSession || !capturedBase64 || isUploading) return;
+        isUploading = true;
+        btnSend.disabled = true;
+        btnRetake.disabled = true;
+        btnSend.textContent = 'Mengirim...';
+        setStatus('Sedang mengunggah swafoto ke server PPPK Paruh Waktu...', '');
+
+        var bodyStr = JSON.stringify({
+          action: 'uploadLiveCameraPhoto',
+          ticket: ticket,
+          mode: mode,
+          mimeType: capturedMime,
+          base64Data: capturedBase64
+        });
+
+        fetch(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr
+        }).then(function (resp) {
+          return resp.text();
+        }).then(function (raw) {
+          var res = null;
+          try { res = JSON.parse(raw); } catch (e) {}
+          if (res && res.success) {
+            stageWrap.classList.add('hidden');
+            actionsBar.classList.add('hidden');
+            setStatus('', '');
+            if (capturedDataUrl) {
+              successThumb.src = capturedDataUrl;
+              successThumb.classList.remove('hidden');
+            }
+            stateSuccess.classList.remove('hidden');
+            return;
+          }
+          var errMsg = (res && res.error) ? res.error : 'Server gagal memproses swafoto. Pastikan tiket sesi belum kedaluwarsa (10 menit).';
+          isUploading = false;
+          btnSend.disabled = false;
+          btnRetake.disabled = false;
+          btnSend.textContent = 'Kirim Swafoto';
+          setStatus(errMsg, 'err');
+        }).catch(function () {
+          isUploading = false;
+          btnSend.disabled = false;
+          btnRetake.disabled = false;
+          btnSend.textContent = 'Kirim Swafoto';
+          setStatus('Koneksi terganggu atau browser membatasi balasan respons. Silakan cek tab portal PPPK Paruh Waktu untuk memastikan foto sudah masuk, atau tekan Kirim Swafoto sekali lagi.', 'err');
+        });
+      }
+
+      btnSwitch.addEventListener('click', function () {
+        facingMode = facingMode === 'user' ? 'environment' : 'user';
+        startCamera();
+      });
+      btnCapture.addEventListener('click', capturePhoto);
+      btnRetake.addEventListener('click', startCamera);
+      btnSend.addEventListener('click', sendPhoto);
+      fallbackFile.addEventListener('change', handleFallbackFile);
+      btnCloseTab.addEventListener('click', function () {
+        try { window.close(); } catch (e) {}
+        setStatus('Jika tab tidak tertutup otomatis, silakan tutup tab ini secara manual dan kembali ke portal PPPK Paruh Waktu.', '');
+      });
+      if (btnTestCam) {
+        btnTestCam.addEventListener('click', function () {
+          showCameraUI();
+          startCamera();
+        });
+      }
+
+      window.addEventListener('beforeunload', stopStream);
+
+      if (hasSession) {
+        showCameraUI();
+        startCamera();
+      } else {
+        stateNoTicket.classList.remove('hidden');
+        if (ticket && !isValidApiUrl) {
+          setStatus('Alamat server tujuan tidak valid. Buka ulang kamera dari tombol resmi di portal PPPK Paruh Waktu.', 'err');
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
