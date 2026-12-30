@@ -265,7 +265,249 @@
     box-shadow: 0 8px 18px -12px rgba(15, 39, 61, 0.58);
   }
 
+  /* ===================== SIDEBAR KIRI KONSOL ADMIN (ELEGAN & DINAMIS) ===================== */
+  main.pw-admin-wide {
+    max-width: 1560px;
+  }
+
+  .pw-admin-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 1024px) {
+    .pw-admin-shell {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+  }
+
+  #admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 284px;
+    max-width: 86vw;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    box-shadow: 0 24px 56px -18px rgba(15, 39, 61, 0.34);
+    transform: translateX(-105%);
+    transition: transform 240ms var(--pw-ease), opacity 200ms ease;
+  }
+
+  #admin-sidebar.pw-drawer-open {
+    transform: translateX(0);
+  }
+
+  #pw-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: rgba(15, 23, 42, 0.44);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  #pw-sidebar-backdrop.pw-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 1024px) {
+    #admin-sidebar {
+      position: sticky;
+      top: 5rem;
+      bottom: auto;
+      left: auto;
+      z-index: 20;
+      width: 272px;
+      max-width: none;
+      max-height: calc(100vh - 6.25rem);
+      border-radius: 16px;
+      border: 1px solid rgba(203, 213, 225, 0.78);
+      box-shadow: 0 18px 36px -24px rgba(15, 39, 61, 0.24), 0 1px 3px rgba(15, 23, 42, 0.04);
+      transform: none;
+      transition: width 220ms var(--pw-ease), opacity 180ms ease, margin 220ms var(--pw-ease);
+    }
+
+    #pw-sidebar-backdrop {
+      display: none !important;
+    }
+
+    #view-admin.pw-sidebar-collapsed #admin-sidebar {
+      display: none !important;
+    }
+
+    #view-admin.pw-sidebar-collapsed #pw-sidebar-expand-btn {
+      display: inline-flex !important;
+    }
+  }
+
+  .pw-sidebar-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f273d 0%, #143a53 58%, #0d5b4b 100%);
+    color: #ffffff;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .pw-sidebar-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(200px 100px at 96% 0%, rgba(251, 191, 36, 0.18), transparent 65%);
+  }
+
+  .pw-sidebar-header > * {
+    position: relative;
+  }
+
+  .pw-sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 10px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  .pw-sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .pw-sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .pw-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  #admin-nav-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  #admin-nav-tabs button.pw-side-item,
+  #admin-nav-tabs button[data-nav-role="dash-group-trigger"] {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    border-radius: 10px;
+    white-space: normal;
+    transition: transform 150ms var(--pw-ease),
+      background-color 150ms ease,
+      color 150ms ease,
+      box-shadow 170ms ease;
+  }
+
+  #admin-nav-tabs button.pw-side-item:hover:not(:disabled),
+  #admin-nav-tabs button[data-nav-role="dash-group-trigger"]:hover:not(:disabled) {
+    transform: translateX(2px);
+  }
+
+  #admin-nav-tabs button.pw-side-item-active {
+    background: linear-gradient(120deg, #0f273d 0%, #163d58 100%);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 8px 18px -12px rgba(15, 39, 61, 0.62);
+  }
+
+  #admin-nav-tabs button.pw-side-item-idle {
+    background: transparent;
+    color: #334155;
+    font-weight: 500;
+  }
+
+  #admin-nav-tabs button.pw-side-item-idle:hover {
+    background: #f1f5f9;
+    color: #0f273d;
+  }
+
+  #admin-nav-tabs button.pw-side-item-locked {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  #admin-nav-tabs button.pw-side-subitem {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px 7px 12px;
+    font-size: 12px;
+    line-height: 1.3;
+    border-radius: 8px;
+    white-space: normal;
+    transition: transform 140ms var(--pw-ease), background-color 140ms ease, color 140ms ease;
+  }
+
+  #admin-nav-tabs button.pw-side-subitem:hover {
+    transform: translateX(2px);
+  }
+
+  .pw-side-sublist {
+    margin: 4px 0 6px 12px;
+    padding-left: 10px;
+    border-left: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pw-sidebar-footer {
+    border-top: 1px solid #e2e8f0;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #pw-mobile-admin-bar {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: var(--pw-shadow-sm);
+    backdrop-filter: blur(8px);
+  }
+
+  #pw-sidebar-expand-btn {
+    display: none;
+  }
+
+  #admin-main-content {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
   /* Elevation Ringan untuk Panel Utama Dashboard */
+  #admin-main-content > div > .bg-white.border.rounded-xl,
   #view-admin > div > .bg-white.border.rounded-xl,
   #view-pppk > .bg-white.border.rounded-xl {
     box-shadow: var(--pw-shadow-sm);
@@ -467,6 +709,8 @@
     .pw-service-card::before,
     .pw-service-card img,
     #admin-nav-tabs button,
+    #admin-sidebar,
+    #pw-sidebar-backdrop,
     #pw-back-to-top {
       transition: none !important;
     }
@@ -743,8 +987,15 @@
   @media print {
     #portal-seasonal-banner,
     #pw-scroll-progress,
-    #pw-back-to-top {
+    #pw-back-to-top,
+    #admin-sidebar,
+    #pw-sidebar-backdrop,
+    #pw-mobile-admin-bar,
+    #pw-sidebar-expand-btn {
       display: none !important;
+    }
+    main.pw-admin-wide {
+      max-width: 100% !important;
     }
     body[data-portal-palette] {
       background: #ffffff !important;
@@ -2128,28 +2379,112 @@
     </section>
 
     <!-- VIEW 3: PORTAL ADMIN & VERIFIKATOR -->
-    <section id="view-admin" class="hidden space-y-6">
-      <!-- Bar Atas Konsol: Filter Periode & Navigasi Tab RBAC -->
-      <div id="admin-top-bar" class="pw-admin-topbar bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2" id="admin-nav-tabs"></div>
+    <section id="view-admin" class="hidden">
+      <div id="pw-sidebar-backdrop" onclick="closePwAdminSidebar()" class="no-print" aria-hidden="true"></div>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <label for="admin-filter-periode" class="text-xs font-semibold text-slate-600">Periode Usul:</label>
-          <select
-            id="admin-filter-periode"
-            onchange="loadAdminDashboard(this.value, false, { skipStatic: true })"
-            class="px-3 py-2 text-xs font-medium border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#13293D]"
-          ></select>
-          <button
-            id="btn-bulk-zip"
-            type="button"
-            onclick="handleDownloadBulkZip()"
-            class="px-3.5 py-2 text-xs font-semibold text-white bg-[#13293D] hover:bg-[#1b3a56] rounded-lg whitespace-nowrap"
-          >
-            Unduh ZIP PK e-Meterai
-          </button>
+      <!-- Bar Navigasi Ringkas Khusus Layar Kecil (Mobile / Tablet) -->
+      <div id="pw-mobile-admin-bar" class="lg:hidden flex items-center justify-between gap-3 px-3.5 py-2.5 mb-4 no-print">
+        <button
+          type="button"
+          onclick="openPwAdminSidebar()"
+          class="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-white bg-[#0F273D] hover:bg-[#173a58] rounded-lg whitespace-nowrap shrink-0"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <div class="min-w-0 flex-1 text-right">
+          <div class="text-[10px] font-medium text-slate-400 leading-tight">Menu Aktif</div>
+          <div id="pw-mobile-active-tab-title" class="text-xs font-semibold text-slate-900 truncate">Dashboard</div>
         </div>
       </div>
+
+      <div class="pw-admin-shell">
+        <!-- Sidebar Kiri Elegan (Sticky di Desktop, Drawer di Mobile) -->
+        <aside id="admin-sidebar" aria-label="Menu Konsol PPPK Paruh Waktu" class="no-print">
+          <div class="pw-sidebar-header flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold tracking-tight text-white truncate">Navigasi Konsol</div>
+              <div id="pw-sidebar-role-label" class="text-[11px] text-emerald-200/95 truncate mt-0.5">PPPK Paruh Waktu</div>
+            </div>
+            <button
+              id="pw-sidebar-collapse-btn"
+              type="button"
+              onclick="togglePwAdminSidebarDesktop()"
+              title="Sembunyikan menu samping"
+              aria-label="Sembunyikan menu samping"
+              class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="closePwAdminSidebar()"
+              aria-label="Tutup menu"
+              class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="px-2.5 pt-2.5 pb-1.5 border-b border-slate-100 bg-white">
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+              </svg>
+              <input
+                id="pw-sidebar-search"
+                type="search"
+                oninput="filterPwSidebarMenu(this.value)"
+                placeholder="Cari menu..."
+                aria-label="Cari menu konsol"
+                class="w-full pl-8 pr-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700/30 focus:border-teal-700"
+              />
+            </div>
+          </div>
+
+          <div id="admin-top-bar" class="pw-sidebar-scroll">
+            <nav id="admin-nav-tabs" aria-label="Daftar menu administrasi"></nav>
+          </div>
+
+          <div class="pw-sidebar-footer">
+            <div class="space-y-1">
+              <label for="admin-filter-periode" class="block text-[11px] font-semibold text-slate-600">Periode Usul</label>
+              <select
+                id="admin-filter-periode"
+                onchange="loadAdminDashboard(this.value, false, { skipStatic: true })"
+                class="w-full px-2.5 py-2 text-xs font-medium border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#13293D]"
+              ></select>
+            </div>
+            <button
+              id="btn-bulk-zip"
+              type="button"
+              onclick="handleDownloadBulkZip()"
+              class="pw-btn-primary w-full px-3 py-2 text-xs font-semibold text-white bg-[#0F273D] hover:bg-[#173a58] rounded-lg whitespace-nowrap"
+            >
+              Unduh ZIP PK e-Meterai
+            </button>
+          </div>
+        </aside>
+
+        <!-- Konten Utama Konsol Admin -->
+        <div id="admin-main-content" class="space-y-6">
+          <button
+            id="pw-sidebar-expand-btn"
+            type="button"
+            onclick="togglePwAdminSidebarDesktop()"
+            class="items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-xs no-print"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            <span>Tampilkan Menu</span>
+          </button>
 
       <!-- Banner Periode Pengecekan Dokumen & Sisa Waktu Pengerjaan Verifikasi OPD -->
       <div id="admin-opd-verif-countdown-banner" class="hidden rounded-xl border px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -8162,6 +8497,8 @@
           </div>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -10994,6 +11331,9 @@
     var selfUpdViewLogout = document.getElementById('view-pppk-self-update');
     if (selfUpdViewLogout) selfUpdViewLogout.classList.add('hidden');
     document.getElementById('view-admin').classList.add('hidden');
+    var mainElLogout = document.querySelector('main');
+    if (mainElLogout) mainElLogout.classList.remove('pw-admin-wide');
+    if (typeof closePwAdminSidebar === 'function') closePwAdminSidebar();
     var dkmPanelLogout = document.getElementById('admin-diskominfo-panel');
     if (dkmPanelLogout) dkmPanelLogout.classList.add('hidden');
     document.querySelectorAll('#view-admin [id^="admin-tab-"]').forEach(function (tabEl) {
@@ -14445,6 +14785,8 @@
     APP_STATE.adminData = data;
     invalidateGasAdminComputedCaches();
     document.getElementById('view-admin').classList.remove('hidden');
+    var mainElAdm = document.querySelector('main');
+    if (mainElAdm) mainElAdm.classList.add('pw-admin-wide');
     renderAdminConsole(data);
   }
 
@@ -14720,8 +15062,28 @@
     }
 
     var navWrap = document.getElementById('admin-nav-tabs');
+    var roleLblEl = document.getElementById('pw-sidebar-role-label');
+    if (roleLblEl) {
+      var unitInfo = (data && data.session && data.session.unitKerja) ? String(data.session.unitKerja).trim() : '';
+      roleLblEl.textContent = unitInfo ? (role + ' · ' + unitInfo) : (role || 'PPPK Paruh Waktu');
+    }
+    var sidebarSearchEl = document.getElementById('pw-sidebar-search');
+    if (sidebarSearchEl) sidebarSearchEl.value = '';
+
+    var makeSideBtn = function (t) {
+      var active = APP_STATE.activeAdminTab === t.id;
+      var cls = active
+        ? 'pw-side-item pw-side-item-active'
+        : (t.locked ? 'pw-side-item pw-side-item-locked' : 'pw-side-item pw-side-item-idle');
+      var lockIcon = t.locked ? '<span class="text-[11px] shrink-0" aria-hidden="true">&#128274;</span>' : '';
+      var activeArrow = active ? '<span class="text-[11px] opacity-80 shrink-0" aria-hidden="true">&rsaquo;</span>' : '';
+      return '<button type="button" data-tab-id="' + escapeHtml(t.id) + '" data-menu-label="' + escapeHtml(String(t.label || '').toLowerCase()) + '" onclick="switchAdminTab(\'' + t.id + '\')" class="' + cls + '">' +
+        '<span class="pw-nav-label text-left">' + escapeHtml(t.label) + '</span>' + lockIcon + activeArrow +
+        '</button>';
+    };
+
     if (tabs.length === 0) {
-      navWrap.innerHTML = '<span class="px-3 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">Semua menu portal dinonaktifkan untuk akun ini.</span>';
+      navWrap.innerHTML = '<span class="block px-3 py-2 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">Semua menu portal dinonaktifkan untuk akun ini.</span>';
     } else if (role === 'SuperAdmin') {
       var dashItems = [];
       var otherTabs = [];
@@ -14735,55 +15097,43 @@
       var navParts = [];
       if (dashItems.length > 0) {
         var activeDash = dashItems.filter(function (d) { return d.id === APP_STATE.activeAdminTab; })[0] || null;
+        var isExpanded = Boolean(activeDash || window._pwDashGroupOpen);
         var triggerCls = activeDash
-          ? 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
-          : 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg text-slate-700 hover:bg-slate-100';
-        var triggerText = activeDash ? ('Dashboard: ' + getGasDashShortLabelPw(activeDash.id, activeDash.label)) : 'Dashboard';
+          ? 'pw-side-item bg-slate-100 text-[#0F273D] font-semibold'
+          : 'pw-side-item pw-side-item-idle';
+        var triggerText = activeDash ? ('Dashboard · ' + getGasDashShortLabelPw(activeDash.id, activeDash.label)) : 'Dashboard';
         var itemsHtml = dashItems.map(function (d) {
           var isItemActive = APP_STATE.activeAdminTab === d.id;
           var itemCls = isItemActive
-            ? 'w-full text-left px-3.5 py-2 text-xs font-semibold bg-[#13293D]/10 text-[#13293D] flex items-center justify-between gap-2'
-            : 'w-full text-left px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2';
-          var checkMark = isItemActive ? '<span class="text-[#13293D] font-bold">&#10003;</span>' : '';
-          return '<button type="button" data-nav-role="dash-group-item" data-tab-id="' + escapeHtml(d.id) + '" onclick="selectGasSuperAdminDashboardTab(\'' + d.id + '\')" class="' + itemCls + '"><span>' + escapeHtml(d.label) + '</span>' + checkMark + '</button>';
+            ? 'pw-side-subitem bg-[#0F273D] text-white font-semibold shadow-xs'
+            : 'pw-side-subitem text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium';
+          var checkMark = isItemActive ? '<span class="text-emerald-200 font-bold shrink-0">&#10003;</span>' : '';
+          return '<button type="button" data-nav-role="dash-group-item" data-tab-id="' + escapeHtml(d.id) + '" data-menu-label="' + escapeHtml(String(d.label || '').toLowerCase()) + '" onclick="selectGasSuperAdminDashboardTab(\'' + d.id + '\')" class="' + itemCls + '"><span class="pw-nav-label">' + escapeHtml(d.label) + '</span>' + checkMark + '</button>';
         }).join('');
         navParts.push(
-          '<div id="admin-dash-dropdown-wrap" class="relative inline-block">' +
-            '<button id="admin-dash-dropdown-btn" type="button" data-nav-role="dash-group-trigger" aria-expanded="false" aria-haspopup="true" onclick="toggleGasSuperAdminDashDropdown(event)" class="' + triggerCls + '">' +
-              '<span id="admin-dash-dropdown-label">' + escapeHtml(triggerText) + '</span>' +
-              '<svg id="admin-dash-dropdown-chevron" class="w-3.5 h-3.5 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>' +
+          '<div id="admin-dash-dropdown-wrap" class="mb-1">' +
+            '<button id="admin-dash-dropdown-btn" type="button" data-nav-role="dash-group-trigger" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" onclick="toggleGasSuperAdminDashDropdown(event)" class="' + triggerCls + '">' +
+              '<span id="admin-dash-dropdown-label" class="truncate">' + escapeHtml(triggerText) + '</span>' +
+              '<svg id="admin-dash-dropdown-chevron" class="w-3.5 h-3.5 shrink-0 transition-transform duration-150' + (isExpanded ? ' rotate-180' : '') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>' +
             '</button>' +
-            '<div id="admin-dash-dropdown-menu" class="hidden absolute left-0 top-full mt-1.5 z-40 w-64 bg-white border border-slate-200 rounded-xl shadow-xl py-1.5">' +
-              '<div class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">Pilih Menu Dashboard</div>' +
+            '<div id="admin-dash-dropdown-menu" class="pw-side-sublist' + (isExpanded ? '' : ' hidden') + '">' +
               itemsHtml +
             '</div>' +
           '</div>'
         );
       }
+      if (dashItems.length > 0 && otherTabs.length > 0) {
+        navParts.push('<div class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 pw-side-section-label">Operasional &amp; Pengaturan</div>');
+      }
       otherTabs.forEach(function (t) {
-        var active = APP_STATE.activeAdminTab === t.id;
-        var cls = active
-          ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
-          : (t.locked
-            ? 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed opacity-70'
-            : 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100');
-        var labelHtml = escapeHtml(t.label) + (t.locked ? ' &#128274;' : '');
-        navParts.push('<button type="button" data-tab-id="' + escapeHtml(t.id) + '" onclick="switchAdminTab(\'' + t.id + '\')" class="' + cls + '">' + labelHtml + '</button>');
+        navParts.push(makeSideBtn(t));
       });
       navWrap.innerHTML = navParts.join('');
       ensureGasSuperAdminDashDropdownListeners();
     } else {
-      navWrap.innerHTML = tabs.map(function (t) {
-        var active = APP_STATE.activeAdminTab === t.id;
-        var cls = active
-          ? 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
-          : (t.locked
-            ? 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed opacity-70'
-            : 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100');
-        var labelHtml = escapeHtml(t.label) + (t.locked ? ' &#128274;' : '');
-        return '<button type="button" data-tab-id="' + escapeHtml(t.id) + '" onclick="switchAdminTab(\'' + t.id + '\')" class="' + cls + '">' + labelHtml + '</button>';
-      }).join('');
+      navWrap.innerHTML = tabs.map(makeSideBtn).join('');
     }
+    updatePwSidebarActiveTitle_(APP_STATE.activeAdminTab);
 
     // Statistik
     document.getElementById('stat-total').textContent = data.stats.totalNominasi;
@@ -15062,16 +15412,23 @@
       var navRole = b.getAttribute('data-nav-role') || '';
       if (navRole === 'dash-group-trigger' || navRole === 'dash-group-item') return;
       var btnTabId = b.getAttribute('data-tab-id') || '';
+      var isLocked = isOpdLocked && btnTabId !== 'usulan-opd' && btnTabId !== 'dashboard-lengkap';
+      var lblSpan = b.querySelector('.pw-nav-label');
+      var lblText = lblSpan ? lblSpan.textContent : b.textContent;
       if (btnTabId === tabId) {
-        b.className = 'px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white pw-admin-tab-active';
-      } else if (isOpdLocked && btnTabId !== 'usulan-opd' && btnTabId !== 'dashboard-lengkap') {
-        b.className = 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed opacity-70';
+        b.className = 'pw-side-item pw-side-item-active';
+        b.innerHTML = '<span class="pw-nav-label text-left">' + escapeHtml(lblText) + '</span><span class="text-[11px] opacity-80 shrink-0" aria-hidden="true">&rsaquo;</span>';
+      } else if (isLocked) {
+        b.className = 'pw-side-item pw-side-item-locked';
+        b.innerHTML = '<span class="pw-nav-label text-left">' + escapeHtml(lblText) + '</span><span class="text-[11px] shrink-0" aria-hidden="true">&#128274;</span>';
       } else {
-        b.className = 'px-3.5 py-2 text-xs font-medium rounded-lg text-slate-600 hover:bg-slate-100';
+        b.className = 'pw-side-item pw-side-item-idle';
+        b.innerHTML = '<span class="pw-nav-label text-left">' + escapeHtml(lblText) + '</span>';
       }
     });
     updateGasSuperAdminDashDropdownActiveState(tabId);
-    closeGasSuperAdminDashDropdown();
+    updatePwSidebarActiveTitle_(tabId);
+    closePwAdminSidebar();
     renderAdminTabIfNeeded(tabId);
   }
 
@@ -15113,9 +15470,11 @@
     var isHidden = menu.classList.contains('hidden');
     if (isHidden) {
       menu.classList.remove('hidden');
+      window._pwDashGroupOpen = true;
       if (btn) btn.setAttribute('aria-expanded', 'true');
       if (chev) chev.classList.add('rotate-180');
     } else {
+      window._pwDashGroupOpen = false;
       closeGasSuperAdminDashDropdown();
     }
   }
@@ -15130,20 +15489,28 @@
   }
 
   function selectGasSuperAdminDashboardTab(tabId) {
-    closeGasSuperAdminDashDropdown();
+    window._pwDashGroupOpen = true;
     switchAdminTab(tabId);
   }
 
   function updateGasSuperAdminDashDropdownActiveState(tabId) {
     var triggerBtn = document.getElementById('admin-dash-dropdown-btn');
     var triggerLbl = document.getElementById('admin-dash-dropdown-label');
+    var menu = document.getElementById('admin-dash-dropdown-menu');
+    var chev = document.getElementById('admin-dash-dropdown-chevron');
     if (!triggerBtn) return;
     var isDashActive = SUPERADMIN_DASHBOARD_TAB_IDS_PW.indexOf(tabId) !== -1;
     triggerBtn.className = isDashActive
-      ? 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#13293D] text-white'
-      : 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg text-slate-700 hover:bg-slate-100';
+      ? 'pw-side-item bg-slate-100 text-[#0F273D] font-semibold'
+      : 'pw-side-item pw-side-item-idle';
     if (triggerLbl) {
-      triggerLbl.textContent = isDashActive ? ('Dashboard: ' + getGasDashShortLabelPw(tabId, '')) : 'Dashboard';
+      triggerLbl.textContent = isDashActive ? ('Dashboard · ' + getGasDashShortLabelPw(tabId, '')) : 'Dashboard';
+    }
+    if (isDashActive) {
+      window._pwDashGroupOpen = true;
+      if (menu) menu.classList.remove('hidden');
+      triggerBtn.setAttribute('aria-expanded', 'true');
+      if (chev) chev.classList.add('rotate-180');
     }
     var items = document.querySelectorAll('#admin-dash-dropdown-menu button[data-nav-role="dash-group-item"]');
     for (var i = 0; i < items.length; i++) {
@@ -15151,27 +15518,105 @@
       var itemTabId = item.getAttribute('data-tab-id') || '';
       var isItemActive = itemTabId === tabId;
       item.className = isItemActive
-        ? 'w-full text-left px-3.5 py-2 text-xs font-semibold bg-[#13293D]/10 text-[#13293D] flex items-center justify-between gap-2'
-        : 'w-full text-left px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2';
-      var spanEl = item.querySelector('span');
+        ? 'pw-side-subitem bg-[#0F273D] text-white font-semibold shadow-xs'
+        : 'pw-side-subitem text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium';
+      var spanEl = item.querySelector('.pw-nav-label') || item.querySelector('span');
       var txt = spanEl ? spanEl.textContent : item.textContent;
-      item.innerHTML = '<span>' + escapeHtml(txt) + '</span>' + (isItemActive ? '<span class="text-[#13293D] font-bold">&#10003;</span>' : '');
+      item.innerHTML = '<span class="pw-nav-label">' + escapeHtml(txt) + '</span>' + (isItemActive ? '<span class="text-emerald-200 font-bold shrink-0">&#10003;</span>' : '');
+    }
+  }
+
+  function updatePwSidebarActiveTitle_(tabId) {
+    var el = document.getElementById('pw-mobile-active-tab-title');
+    if (!el) return;
+    var activeBtn = document.querySelector('#admin-nav-tabs button[data-tab-id="' + tabId + '"]');
+    if (activeBtn) {
+      var lbl = activeBtn.querySelector('.pw-nav-label');
+      el.textContent = (lbl ? lbl.textContent : activeBtn.textContent).trim();
+    } else {
+      el.textContent = 'Dashboard';
+    }
+  }
+
+  function openPwAdminSidebar() {
+    var sidebar = document.getElementById('admin-sidebar');
+    var backdrop = document.getElementById('pw-sidebar-backdrop');
+    if (sidebar) sidebar.classList.add('pw-drawer-open');
+    if (backdrop) backdrop.classList.add('pw-open');
+  }
+
+  function closePwAdminSidebar() {
+    var sidebar = document.getElementById('admin-sidebar');
+    var backdrop = document.getElementById('pw-sidebar-backdrop');
+    if (sidebar) sidebar.classList.remove('pw-drawer-open');
+    if (backdrop) backdrop.classList.remove('pw-open');
+  }
+
+  function togglePwAdminSidebarDesktop() {
+    var view = document.getElementById('view-admin');
+    if (!view) return;
+    if (view.classList.contains('pw-sidebar-collapsed')) {
+      view.classList.remove('pw-sidebar-collapsed');
+    } else {
+      view.classList.add('pw-sidebar-collapsed');
+    }
+  }
+
+  function filterPwSidebarMenu(rawQuery) {
+    var q = String(rawQuery || '').toLowerCase().trim();
+    var btns = document.querySelectorAll('#admin-nav-tabs button[data-tab-id]');
+    var dashMatches = 0;
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var lbl = String(b.getAttribute('data-menu-label') || b.textContent || '').toLowerCase();
+      var matched = !q || lbl.indexOf(q) !== -1;
+      if (matched) {
+        b.classList.remove('hidden');
+        if (b.getAttribute('data-nav-role') === 'dash-group-item') dashMatches++;
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+    var dashWrap = document.getElementById('admin-dash-dropdown-wrap');
+    var dashMenu = document.getElementById('admin-dash-dropdown-menu');
+    var dashChev = document.getElementById('admin-dash-dropdown-chevron');
+    var dashBtn = document.getElementById('admin-dash-dropdown-btn');
+    if (dashWrap && dashMenu) {
+      if (q) {
+        if (dashMatches > 0) {
+          dashWrap.classList.remove('hidden');
+          dashMenu.classList.remove('hidden');
+          if (dashChev) dashChev.classList.add('rotate-180');
+          if (dashBtn) dashBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          dashWrap.classList.add('hidden');
+        }
+      } else {
+        dashWrap.classList.remove('hidden');
+        if (window._pwDashGroupOpen || SUPERADMIN_DASHBOARD_TAB_IDS_PW.indexOf(APP_STATE.activeAdminTab) !== -1) {
+          dashMenu.classList.remove('hidden');
+          if (dashChev) dashChev.classList.add('rotate-180');
+          if (dashBtn) dashBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          dashMenu.classList.add('hidden');
+          if (dashChev) dashChev.classList.remove('rotate-180');
+          if (dashBtn) dashBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+    var secLabels = document.querySelectorAll('#admin-nav-tabs .pw-side-section-label');
+    for (var s = 0; s < secLabels.length; s++) {
+      if (q) secLabels[s].classList.add('hidden');
+      else secLabels[s].classList.remove('hidden');
     }
   }
 
   function ensureGasSuperAdminDashDropdownListeners() {
     if (window._gasDashDropdownListenersBound) return;
     window._gasDashDropdownListenersBound = true;
-    document.addEventListener('click', function (ev) {
-      var wrap = document.getElementById('admin-dash-dropdown-wrap');
-      if (!wrap) return;
-      if (!wrap.contains(ev.target)) {
-        closeGasSuperAdminDashDropdown();
-      }
-    });
     document.addEventListener('keydown', function (ev) {
       if (ev && ev.key === 'Escape') {
-        closeGasSuperAdminDashDropdown();
+        closePwAdminSidebar();
       }
     });
   }
@@ -16141,7 +16586,11 @@
     btns.forEach(function (b) {
       var onClickAttr = b.getAttribute('onclick') || '';
       if (onClickAttr.indexOf("'siap-verifikasi'") !== -1) {
-        b.textContent = list.length > 0 ? ('Siap Verifikasi (' + list.length + ')') : 'Siap Verifikasi';
+        var nextText = list.length > 0 ? ('Siap Verifikasi (' + list.length + ')') : 'Siap Verifikasi';
+        var lbl = b.querySelector('.pw-nav-label');
+        if (lbl) lbl.textContent = nextText;
+        else b.textContent = nextText;
+        b.setAttribute('data-menu-label', nextText.toLowerCase());
       }
     });
   }
